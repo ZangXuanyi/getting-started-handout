@@ -5,6 +5,9 @@
 *.bbl
 *.blg
 *.pdf
+!images/
+!images/**/
+!images/**/*.pdf
 *.synctex.gz
 *.run.xml
 *.bcf
