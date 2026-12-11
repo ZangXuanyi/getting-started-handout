@@ -1,9 +1,9 @@
 % !TEX root = ../main.tex
 % !TEX program = lualatex
 \chapter{科研绘图}\label{chap:scientific-plotting}
-\renewcommand{\topfraction}{0.75}
+\renewcommand{\topfraction}{0.78}
 \renewcommand{\bottomfraction}{0.0}
-\renewcommand{\textfraction}{0.22}
+\renewcommand{\textfraction}{0.18}
 \renewcommand{\floatpagefraction}{0.85}
 \setcounter{topnumber}{1}
 \setcounter{bottomnumber}{0}
@@ -17,13 +17,7 @@
 
 科研绘图与商业海报设计有着本质区别：商业设计追求视觉冲击与情绪感染，而科研绘图的唯一核心使命是\textbf{高密度、零歧义、高保真地传递科学信息}。
 
-统计与信息可视化大师 Edward Tufte 曾提出著名的\textbf{数据墨水比（Data-Ink Ratio）}原则：一张图表中用于呈现真实数据的“有效墨水”占比应当尽可能高，任何不承载信息量的装饰性元素（Chartjunk）都应当果断剔除。图 \ref{fig:bad-vs-good} 直观对比了典型的新手默认图表与遵循出版规范重构后的效果差异。具体而言，日常绘图中应当严守以下几条底线：
-
-\begin{figure}[!htb]
-  \centering
-  \includegraphics[width=0.90\textwidth]{plotting/bad-vs-good.pdf}
-  \caption{新手默认绘图风格与出版级规范绘图风格的直观对比。(a) 常见反面案例：灰色背景与粗黑网格喧宾夺主，刺眼的纯红绿蓝配色对色觉障碍读者极不友好且缺乏线型/标记区分，缺失物理量单位与误差区间，带黑框图例遮挡数据区域；(b) 规范重构后：高数据墨水比白底画布、Okabe-Ito 色盲安全色板配合“颜色+线型+标记”双重编码、半透明标准差置信带、刻度朝内并去除右上冗余框线，核心增益一目了然。}\label{fig:bad-vs-good}
-\end{figure}
+统计与信息可视化大师 Edward Tufte 曾提出著名的\textbf{数据墨水比（Data-Ink Ratio）}原则：一张图表中用于呈现真实数据的“有效墨水”占比应当尽可能高，任何不承载信息量的装饰性元素（Chartjunk）都应当果断剔除。日常绘图中应当严守以下几条底线（图 \ref{fig:bad-vs-good} 直观对比了典型的新手默认图表与遵循出版规范重构后的效果差异）：
 
 \begin{itemize}
   \item \textbf{拒绝伪三维（3D）特效}：除非你展示的本身就是三维空间曲面或体数据，否则绝不要给二维的柱状图、饼图加上立体厚度与透视阴影——透视畸变会让读者根本无法将柱顶与纵轴刻度准确对齐。
@@ -31,14 +25,22 @@
   \item \textbf{信息自洽（Self-Contained）}：一张合格的科研图连同其图注（Caption），应当在尽量少翻阅正文的前提下就能让同行看懂横纵轴物理量、单位、各条曲线代表的实验条件、误差棒的统计定义以及核心结论。
 \end{itemize}
 
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.88\textwidth]{plotting/bad-vs-good.pdf}
+  \caption{新手默认绘图风格与出版级规范绘图风格的直观对比。(a) 常见反面案例：灰色背景与粗黑网格喧宾夺主，刺眼的纯红绿蓝配色对色觉障碍读者极不友好且缺乏线型/标记区分，缺失物理量单位与误差区间，带黑框图例遮挡数据区域；(b) 规范重构后：高数据墨水比白底画布、Okabe-Ito 色盲安全色板配合“颜色+线型+标记”双重编码、半透明标准差置信带、刻度朝内并去除右上冗余框线，核心增益一目了然。}\label{fig:bad-vs-good}
+\end{figure}
+
+\FloatBarrier
 \subsection{矢量图与位图：格式与分辨率铁律}
 
 “为什么我导出的图在屏幕上看着挺清楚，插进论文打印出来就一片模糊？”——这是新生写报告时出现频率最高的翻车现场，根源在于混淆了\textbf{矢量图（Vector Graphics）}与\textbf{位图（Raster Graphics）}。
 
 矢量图记录的是点、线、多边形与字体的数学几何描述，无论放大到 $400\%$ 还是 $1600\%$，边缘依然锋利如刀；位图记录的则是固定网格上的像素矩阵，一旦放大超过原始像素密度就会出现马赛克锯齿。常见图像格式的适用场景对比如表 \ref{tab:figure-formats} 所示。
 
-\begin{table}[!htb]
+\begin{table}[!ht]
   \centering
+  \small
   \caption{科研绘图中常见图像格式的特性与适用场景}\label{tab:figure-formats}
   \begin{tabular}{p{0.13\textwidth}p{0.13\textwidth}p{0.34\textwidth}p{0.28\textwidth}}
     \toprule
@@ -85,25 +87,25 @@
 
 \subsection{科学配色与色盲无障碍铁律}
 
-配色是区分“新手图”与“顶刊图”最直观的分水岭。科研配色的第一原则不是“艳丽”，而是\textbf{数据语义准确与色觉无障碍可辨识}（如图 \ref{fig:colormaps} 所示）：
+配色是区分“新手图”与“顶刊图”最直观的分水岭。科研配色的第一原则不是“艳丽”，而是\textbf{数据语义准确与色觉无障碍可辨识}（三类科学调色板的语义对比如图 \ref{fig:colormaps} 所示）：
 
-\begin{figure}[!htb]
+\begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.92\textwidth]{plotting/colormap-comparison.pdf}
+  \includegraphics[width=0.82\textwidth]{plotting/colormap-comparison.pdf}
   \caption{按数据语义精准匹配三类科学调色板。(a) 定性/分类色板（Okabe-Ito）：饱和度柔和协调，色觉异常人群与灰度打印下均可清晰区分无序类别；(b) 连续/顺序色板（\texttt{viridis}）：感知明度随数值单调均匀递增，不会像传统 \texttt{jet} 彩虹色标那样产生虚假的视觉条带伪影；(c) 发散色板（\texttt{RdBu\_r}）：冷暖双色严格以零点（白色）为对称中心，正负相关性强弱一目了然。}\label{fig:colormaps}
 \end{figure}
 
 \begin{enumerate}
-  \item \textbf{定性/分类色板（Qualitative）}：用于区分无序的不同算法、实验组别。推荐使用经典的 \textbf{Okabe-Ito 色盲安全色板}、Nature（NPG）、Science（AAAS）或 Tableau 10 色板。单张图分类颜色尽量控制在 $5\text{--}6$ 种以内；若对比基线众多，可将本文方法用醒目的主色（如深蓝 \texttt{\#0072B2}）高亮，其余基线统一降为不同灰阶或低饱和度辅助色。
-  \item \textbf{连续/顺序色板（Sequential）}：用于表达数值从低到高单调变化（如场强分布、密度图）。推荐使用感知明度均匀（Perceptually Uniform）的 \texttt{viridis}、\texttt{cividis}、\texttt{plasma} 或单色系渐变（如 \texttt{Blues}），即使黑白打印也能保持平滑的明暗梯度。
-  \item \textbf{发散色板（Diverging）}：用于存在明确中心基准值（如 $0$）的正负偏离数据（如相关性矩阵、残差图）。推荐使用冷暖对称的 \texttt{RdBu\_r} 或 \texttt{coolwarm}，并\textbf{务必通过 \texttt{vmin=-1, vmax=1} 将中性浅色严格锁定在物理零点上}。
+  \item \textbf{定性/分类色板（Qualitative，图 \ref{fig:colormaps}a）}：用于区分无序的不同算法、实验组别。推荐使用经典的 \textbf{Okabe-Ito 色盲安全色板}、Nature（NPG）、Science（AAAS）或 Tableau 10 色板。单张图分类颜色尽量控制在 $5\text{--}6$ 种以内；若对比基线众多，可将本文方法用醒目的主色（如深蓝 \texttt{\#0072B2}）高亮，其余基线统一降为不同灰阶或低饱和度辅助色。
+  \item \textbf{连续/顺序色板（Sequential，图 \ref{fig:colormaps}b）}：用于表达数值从低到高单调变化（如场强分布、密度图）。推荐使用感知明度均匀（Perceptually Uniform）的 \texttt{viridis}、\texttt{cividis}、\texttt{plasma} 或单色系渐变（如 \texttt{Blues}），即使黑白打印也能保持平滑的明暗梯度。
+  \item \textbf{发散色板（Diverging，图 \ref{fig:colormaps}c）}：用于存在明确中心基准值（如 $0$）的正负偏离数据（如相关性矩阵、残差图）。推荐使用冷暖对称的 \texttt{RdBu\_r} 或 \texttt{coolwarm}，并\textbf{务必通过 \texttt{vmin=-1, vmax=1} 将中性浅色严格锁定在物理零点上}。
 \end{enumerate}
 
-在所有配色禁忌中，最需要敲响警钟的就是\textbf{色觉障碍（Color Vision Deficiency，俗称色盲/色弱）问题}。流行病学统计显示，全球约有 \textbf{$8\%$ 的男性和 $0.5\%$ 的女性}存在先天性红绿色觉异常（原色盲 Protanopia 或绿色盲 Deuteranopia）——换算到学术同行评议场景，当你的论文被送给 $3\text{--}4$ 位男性审稿人评审时，\textbf{有超过四分之一的概率至少有一位审稿人是红绿色觉异常者}！
+在所有配色禁忌中，最需要敲响警钟的就是\textbf{色觉障碍（Color Vision Deficiency，俗称色盲/色弱）问题}。流行病学统计显示，全球约有 \textbf{$8\%$ 的男性和 $0.5\%$ 的女性}存在先天性红绿色觉异常（原色盲 Protanopia 或绿色盲 Deuteranopia）——换算到学术同行评议场景，当你的论文被送给 $3\text{--}4$ 位男性审稿人评审时，\textbf{有超过四分之一的概率至少有一位审稿人是红绿色觉异常者}（正常色觉与红绿色盲视角的真实对比如图 \ref{fig:colorblind-sim} 所示）！
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.80\textwidth]{plotting/colorblind-simulation.pdf}
+  \includegraphics[width=0.72\textwidth]{plotting/colorblind-simulation.pdf}
   \caption{基于生理视锥响应模型（Machado 矩阵）的红绿色盲（Deuteranopia）视觉模拟对比。(a) 正常色觉下看似对比鲜明的“等明度红绿配色”（鲜红 \texttt{\#D64527} 与翠绿 \texttt{\#2E9A38} 感知明度均为 $L^* \approx 54$）；(b) 在红绿色盲审稿人眼中，由于缺乏长/中波视锥响应差且两者亮度几乎相同，红绿双线与混杂散点彻底坍缩为同一种黄褐色，完全无法分辨哪条是 Group A、哪条是 Group B；(c)--(d) 改用蓝-橙正交色相（\texttt{\#0072B2} 与 \texttt{\#E69F00}）拉开明度梯度并叠加“线型+标记形状”双重编码后，在色盲视角与黑白打印下依然清晰可辨。}\label{fig:colorblind-sim}
 \end{figure}
 
@@ -114,19 +116,21 @@
 
   为彻底杜绝色盲阅读障碍，请在日常作图中严格落实以下四条工程规范：
   \begin{itemize}
-    \item \textbf{用“蓝-橙”或“品红-绿”替代“红-绿”对撞}：深蓝配亮橙（如图 \ref{fig:colorblind-sim}c--d）完美落在色盲可见的蓝-黄轴上；在生物荧光共定位双通道合图中，顶级期刊（如 \textit{Nature Methods}、\textit{Cell}）早已强烈呼吁将传统的“红+绿”通道替换为\textbf{“品红（Magenta）+ 绿（Green）”}——两者共定位重叠处正好混合为纯白色，对所有色觉人群都一目了然。
+    \item \textbf{用“蓝-橙”或“品红-绿”替代“红-绿”对撞}：深蓝配亮橙（如图 \ref{fig:colorblind-sim}c--d 所示）完美落在色盲可见的蓝-黄轴上；在生物荧光共定位双通道合图中，顶级期刊（如 \textit{Nature Methods}、\textit{Cell}）早已强烈呼吁将传统的“红+绿”通道替换为\textbf{“品红（Magenta）+ 绿（Green）”}——两者共定位重叠处正好混合为纯白色，对所有色觉人群都一目了然。
     \item \textbf{强制拉开明度（亮度）梯度}：即便因特殊语义必须同时出现偏暖红与偏冷青绿色，也必须人为做到\textbf{“一深一浅”}（例如极深暗酒红配高明度浅薄荷青，使感知明度差 $\Delta L^* \ge 25$），绝不可让两种颜色处于同一亮度水平。
     \item \textbf{绑定几何冗余视觉通道（双重编码）}：折线图同步区分\textbf{线型}（实线、虚线、点划线）与\textbf{数据点标记}（圆圈 \texttt{o}、方块 \texttt{s}、三角 \texttt{\textasciicircum}）；柱状图在多组紧邻或黑白打印场景下可叠加稀疏斜线填充纹理（Hatching）。
     \item \textbf{完稿前一键色盲滤镜自检}：在 Adobe Illustrator 中点击“视图 $\to$ 校样设置 $\to$ 色盲（原色盲 / 绿色盲类型）”，或安装免费开源的跨平台桌面小工具 \textbf{Color Oracle}，只需一秒钟将屏幕临时切换为红绿色盲模式扫视一眼，所有潜在的“同明度撞色盲区”便无所遁形。
   \end{itemize}
 \end{warning}
 
+\FloatBarrier
 \section{常用图表类型的选型与避坑指南}
 
 作图之前先问自己一个问题：\textbf{这张图想向读者证明什么统计规律或性能权衡？}表 \ref{tab:chart-selection} 总结了科研论文中最核心的数据表达需求与选型要点，图 \ref{fig:chart-gallery} 则展示了四类极具代表性的高信息密度统计与消融图表范例。
 
-\begin{table}[ht]
+\begin{table}[!ht]
   \centering
+  \small
   \caption{常见科研数据关系与推荐图表选型对照}\label{tab:chart-selection}
   \begin{tabular}{p{0.18\textwidth}p{0.34\textwidth}p{0.38\textwidth}}
     \toprule
@@ -147,6 +151,7 @@
   \caption{四类高阶科研统计与消融分析图表范例。(a) 小提琴图、四分位箱线图与抖动原始样本散点三层叠加并标注显著性检验括号：清晰揭示了 Regimen B 内部隐藏的双峰分布（Bimodal），这是传统均值柱状图完全无法发现的；(b) 观测散点叠加普通最小二乘（OLS）线性回归与 $95\%$ 置信带；(c) 精度-延迟-参数量三维帕累托前沿对比图；(d) 带基准参考虚线与净增益标注的模块逐步消融水平条形图。}\label{fig:chart-gallery}
 \end{figure}
 
+\FloatBarrier
 \begin{caution}
   \textbf{截断纵轴与误差棒标注是学术规范审查的重灾区！}
   \begin{itemize}
@@ -155,12 +160,14 @@
   \end{itemize}
 \end{caution}
 
+\FloatBarrier
 \section{科研绘图的工具生态与常见软件推荐}
 
 科研中的图大致可以分为两类：\textbf{数据结果图（Data Plots）}和\textbf{概念架构图（Schematics \& Diagrams）}。没有任何一款软件能通吃所有场景，高效率的科研工作者通常会根据任务属性组合一套趁手的工具链，主流类别定位如表 \ref{tab:plotting-tools} 所示。
 
-\begin{table}[!htb]
+\begin{table}[!ht]
   \centering
+  \small
   \caption{主流科研绘图工具矩阵与定位}\label{tab:plotting-tools}
   \begin{tabular}{p{0.16\textwidth}p{0.24\textwidth}p{0.26\textwidth}p{0.22\textwidth}}
     \toprule
@@ -297,7 +304,7 @@ fig.savefig("fig_accuracy_scaling.png", dpi=600, bbox_inches="tight", pad_inches
 plt.close(fig)
 \end{minted}
 
-\begin{figure}[!htb]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=0.50\textwidth]{plotting/scaling-template-output.pdf}
   \caption{上述 Python 出版级配置脚本直接导出的矢量 PDF 实际渲染成品（单栏 $1:1$ 尺寸）。}\label{fig:template-output}
@@ -313,12 +320,12 @@ plt.close(fig)
 
 \subsection{组图（Composite Figure）：异构子图的协同叙事}
 
-所谓\textbf{组图}，并不是把几张毫无关联的散图硬凑到一起省版面，而是围绕\textbf{同一个核心科学论点}，从不同维度分配主次面板协同举证。例如在图 \ref{fig:asymmetric-composite} 展示的非对称组图中：左侧跨两行的大主图 \textbf{a} 呈现宽频带主实验的完整响应特征，右上角子图 \textbf{b} 验证不同输入信噪比下的鲁棒性趋势，右下角子图 \textbf{c} 则汇报对应的运行延迟开销——读者一眼就能完成“效果更好 $\to$ 抗噪更稳 $\to$ 开销还更低”的完整证据链闭环。
+所谓\textbf{组图}，并不是把几张毫无关联的散图硬凑到一起省版面，而是围绕\textbf{同一个核心科学论点}，从不同维度分配主次面板协同举证。例如在图 \ref{fig:asymmetric-composite} 展示的非对称组图中：左侧跨两行的大主图（图 \ref{fig:asymmetric-composite}a）呈现宽频带主实验的完整响应特征，右上角子图（图 \ref{fig:asymmetric-composite}b）验证不同输入信噪比下的鲁棒性趋势，右下角子图（图 \ref{fig:asymmetric-composite}c）则汇报对应的运行延迟开销——读者一眼就能完成“效果更好 $\to$ 抗噪更稳 $\to$ 开销还更低”的完整证据链闭环。
 
-\begin{figure}[!htb]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=0.85\textwidth]{plotting/asymmetric-composite.pdf}
-  \caption{非对称网格组图（Multi-panel Composite Figure）范例。利用 \texttt{subplot\_mosaic} 将跨行主面板（\textbf{a}）与右侧两张支撑子面板（\textbf{b}, \textbf{c}）按黄金比例拼接：各面板坐标轴边框严格对齐，所有子图共用一套语义一致的色彩编码，并在顶部提取通栏共享图例，彻底消除重复图例带来的视觉冗余。}\label{fig:asymmetric-composite}
+  \caption{非对称网格组图（Multi-panel Composite Figure）范例。(a) 左侧跨两行主面板呈现主实验宽频带响应；(b)--(c) 利用 \texttt{subplot\_mosaic} 与右侧两张支撑子面板按黄金比例拼接：各面板坐标轴边框严格对齐，所有子图共用一套语义一致的色彩编码，并在顶部提取通栏共享图例，彻底消除重复图例带来的视觉冗余。}\label{fig:asymmetric-composite}
 \end{figure}
 
 排出一张赏心悦目的组图，核心在于把握三条排版铁律与对应工具流：
@@ -346,7 +353,7 @@ fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 1.06), ncol
 
 图 \ref{fig:multilayer-hybrid} 展示了顶刊中最经典、实用价值最高的两类多层次融合构图范式：
 
-\begin{figure}[!htb]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=0.90\textwidth]{plotting/multilayer-hybrid.pdf}
   \caption{多层次融合科研图（Multi-layered Hybrid Plot）典型范式。(a) 四层时序融合图：底层用低饱和色带（\texttt{axvspan}）划分预热与退火阶段，次底层通过右纵轴（\texttt{twinx}）叠加学习率包络阴影，主层绘制带标准差置信带的损失下降曲线，顶层利用内嵌子坐标系（\texttt{inset\_axes} + \texttt{mark\_inset}）高倍放大收敛尾部的细微差距；(b) 四层联合边缘分布图（Joint Plot）：中心主坐标系融合二维核密度等高线填充、分组散点与全局线性回归趋势，顶侧与右侧共享坐标轴无缝贴合单变量直方图与一维核密度曲线。}\label{fig:multilayer-hybrid}
@@ -354,7 +361,7 @@ fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 1.06), ncol
 
 在实际科研写作中，以下三类场景尤其适合采用多层次融合图替代单薄的基础图表：
 \begin{enumerate}
-  \item \textbf{全局跨度大但局部关键差异微小的曲线——主图融合局部放大镜（Zoom-in Inset）}：例如训练损失从 $2.5$ 降到 $0.18$，各方法在最后 50 轮的差距仅有 $0.07$，在全局纵轴下几乎贴在一起。与其单独拆成左右两张图浪费版面，不如直接在主图右上角空白处调用 \texttt{ax.inset\_axes} 嵌入局部高倍放大框，并用虚线引导框标出取样区间：
+  \item \textbf{全局跨度大但局部关键差异微小的曲线——主图融合局部放大镜（Zoom-in Inset）}：如图 \ref{fig:multilayer-hybrid}a 右上角内嵌框所示，当训练损失从 $2.5$ 降到 $0.18$、各方法在最后 50 轮的差距仅有 $0.07$ 时，在全局纵轴下曲线几乎贴在一起。与其单独拆成左右两张图浪费版面，不如直接在主图空白处调用 \texttt{ax.inset\_axes} 嵌入局部高倍放大框，并用虚线引导框标出取样区间：
 \begin{minted}{python}
 from mpl_toolkits.axes_grid1.inset_locator import mark_inset
 
@@ -367,8 +374,8 @@ ax_ins.set_ylim(0.15, 0.31)
 # 自动在主图绘制取样矩形框并连接至内嵌放大框四角
 mark_inset(ax, ax_ins, loc1=3, loc2=4, fc="none", ec="#555555", lw=0.6, ls="--")
 \end{minted}
+  \item \textbf{工况切换与多物理量联动——背景事件色带融合双纵轴（Regime Shading + Twin-Axis）}：同样如图 \ref{fig:multilayer-hybrid}a 底层与右纵轴所示，在展示系统随时间响应（如控制工程扰动注入、化学反应升温阶段、深度学习课程学习阶段）时，用极低透明度的垂直背景色块（\texttt{ax.axvspan}）直接标出阶段边界，并通过 \texttt{ax.twinx()} 在底层叠加驱动变量（如学习率、环境温度或吞吐量柱状图），能把“外部激励变化 $\to$ 系统内部响应转折”的因果关系交代得清清楚楚。
   \item \textbf{大规模双变量相关性分析——中心散点密度融合边缘分布（Joint Plot）}：如图 \ref{fig:multilayer-hybrid}b 所示，单纯画散点图在样本点密集重叠时很难看清核心聚集密度与单变量偏态。通过在底层垫入淡蓝色二维核密度等高线（\texttt{contourf}）、中层绘制带白边描边的分组散点、顶层叠加回归线，并在上/右两侧无缝拼接共享坐标轴的直方图+KDE 曲线（在 \texttt{seaborn} 中仅需一行 \texttt{sns.jointplot(data=df, x=..., y=..., hue=..., kind="scatter")} 再叠加 \texttt{sns.kdeplot} 即可快速构建），能够同时呈现单变量分布、双变量聚类核与全局趋势三重视角。
-  \item \textbf{工况切换与多物理量联动——背景事件色带融合双纵轴（Regime Shading + Twin-Axis）}：如图 \ref{fig:multilayer-hybrid}a 所示，在展示系统随时间响应（如控制工程扰动注入、化学反应升温阶段、深度学习课程学习阶段）时，用极低透明度的垂直背景色块（\texttt{ax.axvspan}）直接标出阶段边界，并通过 \texttt{ax.twinx()} 在底层叠加驱动变量（如学习率、环境温度或吞吐量柱状图），能把“外部激励变化 $\to$ 系统内部响应转折”的因果关系交代得清清楚楚。
 \end{enumerate}
 
 \begin{caution}
@@ -379,7 +386,7 @@ mark_inset(ax, ax_ins, loc1=3, loc2=4, fc="none", ec="#555555", lw=0.6, ls="--")
 
 实验数据图靠代码取胜，而论文开篇的\textbf{方法总览图（Overview / Pipeline Architecture）}则决定了审稿人能否在 60 秒内抓到你的核心创新点。很多同学觉得自己“没有美术细胞”，其实优秀的科研架构图从不靠手绘功底，而是靠严格的\textbf{工程几何秩序}（如图 \ref{fig:architecture-example} 所示）：
 
-\begin{figure}[!htb]
+\begin{figure}[!ht]
   \centering
   \includegraphics[width=0.94\textwidth]{plotting/architecture-example.pdf}
   \caption{遵循“几何网格对齐 + 柔和分区底框 + 底部统一语义图例”原则绘制的模型架构图范例。全图严格按自左向右组织前向数据流，利用三种极浅色虚线圆角大底框划分编码、跨尺度融合与预测监督三大阶段；框内统一标注精确的张量数学维度（如 $\mathbf{X} \in \mathbb{R}^{B \times C \times L}$），并用红色虚线明确区分仅在训练期反向传播的梯度监督流，底部附带图元颜色语义图例。}\label{fig:architecture-example}
