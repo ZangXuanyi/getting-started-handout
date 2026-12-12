@@ -88,6 +88,125 @@ amsmath提供了更多的巨算符，例如： \verb|\iint| （二重积分）�
   \item \verb|\mathbb{文本}|：将文本设置为黑板粗体字体，适用于表示数集，例如\verb|$\mathbb{R}$| 显示为 \(\mathbb{R}\)。
 \end{itemize}
 
+\section{Markdown 与 \LaTeX{} 公式速打}\label{sec:latex-fast-math}
+
+直接用键盘输入数学公式时，我们需要频繁敲击反斜杠 \verb|\|、花括号 \verb|{}| 以及上下标 \verb|^|、\verb|_|，手指要不断离开主键区去按符号键，输入速度往往跟不上思路。对此，Gilles Castel 在博客《\href{https://castel.dev/post/lecture-notes-1/}{How I\textquotesingle m able to take notes in mathematics lectures using LaTeX and Vim}》中介绍了一套结合 Vim 与代码片段自动展开的公式速打方案，能够直接在课堂上实时敲出数学讲义。
+
+这套方案的思路很直观：将常用数学符号映射为简短的字母组合，输入后无需按 \texttt{Tab} 即可自动替换；同时通过上下文检测区分正文与数学环境——正文中只有进入公式的触发词生效，其余符号缩写仅在数学模式内部触发，因此平时打英文单词不会误触。配合 Vim 使用时，插入模式下只管连续敲字母展开，遇到不希望展开的情况切回普通模式按 \texttt{u} 即可撤销；修改公式时则可以用 \texttt{ci\{} 快速改写分子或分母，用 \texttt{\%} 在配对括号间跳转。
+
+由于 Markdown 与 \LaTeX{} 共用同一套数学公式语法，同一套速打规则可以在两边直接复用：Vim/Neovim 用户可以使用 \texttt{UltiSnips} 或 \texttt{LuaSnip}，Obsidian 用户推荐安装 \texttt{LaTeX Suite} 插件并开启内置 Vim 模式，VS Code 用户则可以使用 \texttt{HyperSnips} 插件。
+
+下面给出笔者日常在 Markdown 与 \LaTeX{} 中共用的部分映射示例（表 \ref{tab:fast-math-snippets}，其中 \verb+|+ 表示展开后的光标位置）：
+
+\begin{table}[!ht]
+  \centering
+  \small
+  \caption{常用数学公式速打映射示例}\label{tab:fast-math-snippets}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{类别} & \textbf{触发词} & \textbf{自动展开结果} \\
+    \midrule
+    进入公式（仅正文触发） & \texttt{mk} / \texttt{dm} & \verb+$|$+（行内公式） / \verb+$$ | $$+（行间公式） \\
+    希腊字母 & \texttt{aa}、\texttt{bb}、\texttt{pp}、\texttt{DD} & \verb+\alpha+、\verb+\beta+、\verb+\pi+、\verb+\Delta+ \\
+    上下标 & \texttt{sr}、\texttt{cb}、\texttt{rd}、\texttt{ii} & \verb+^{2}+、\verb+^{3}+、\verb+^{|}+、\verb+_{i}+ \\
+    分式与根式 & \texttt{//}、\texttt{(a+b)//}、\texttt{sq} & \verb+\frac{|}{}+、\verb!\frac{a+b}{|}!、\verb+\sqrt{|}+ \\
+    后缀修饰 & \texttt{xhat}、\texttt{xbar}、\texttt{xvec} & \verb+\hat{x}+、\verb+\bar{x}+、\verb+\vec{x}+ \\
+    运算符与积分 & \texttt{!=}、\texttt{>=}、\texttt{ooo}、\texttt{infi} & \verb+\neq+、\verb+\geq+、\verb+\infty+、\verb+\int_{-\infty}^{\infty}+ \\
+    自适应括号 & \texttt{lr(}、\texttt{lr[} & \verb+\left( | \right)+、\verb+\left[ | \right]+ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+我们来简单对比一下输入效果。假设要输入高斯积分公式 $\int_{-\infty}^{\infty} e^{-\alpha x^{2}} dx = \sqrt{\frac{\pi}{\alpha}}$，直接手敲完整代码的键入是这样的：
+\begin{minted}{latex}
+$$\int_{-\infty}^{\infty} e^{-\alpha x^{2}} dx = \sqrt{\frac{\pi}{\alpha}}$$
+\end{minted}
+
+而使用上述速打规则后，实际键入只需：
+\begin{minted}{text}
+dm infi e rd -aa x sr <Tab> dx = sq // pp <Tab> aa
+\end{minted}
+全程几乎不需要输入反斜杠与花括号，击键次数也减少了一半以上。
+
+下面分别给出 Vim（\texttt{UltiSnips} + \texttt{vimtex}）与 Obsidian（\texttt{LaTeX Suite}）的精简配置示例。
+
+在 Vim 中，先在 \texttt{\textasciitilde/.vimrc} 中设置占位符跳转键并开启 Markdown 公式语法识别：
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\begin{minted}[fontsize=\small]{vim}
+let g:UltiSnipsExpandTrigger = '<Tab>'
+let g:UltiSnipsJumpForwardTrigger = '<Tab>'
+let g:UltiSnipsJumpBackwardTrigger = '<S-Tab>'
+let g:vim_markdown_math = 1
+\end{minted}
+\end{minipage}
+
+随后在 \texttt{\textasciitilde/.vim/UltiSnips/tex.snippets} 中编写自动展开规则（其中 \texttt{A} 表示自动展开，\texttt{w} 表示整词触发，\texttt{i} 表示词内触发，\texttt{b} 表示行首触发；在 \texttt{markdown.snippets} 中仅需写一行 \texttt{extends tex} 即可同步复用到 Markdown）：
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\begin{minted}[fontsize=\small]{text}
+global !p
+def math():
+    if vim.eval('exists("*vimtex#syntax#in_mathzone")') == '1':
+        if vim.eval('&ft') == 'tex':
+            return vim.eval('vimtex#syntax#in_mathzone()') == '1'
+    stack = vim.eval("synstack(line('.'), max([col('.') - 1, 1]))")
+    return any('Math' in vim.eval(f'synIDattr({s}, "name")') for s in stack)
+endglobal
+
+context "not math()"
+snippet mk "Inline Math" wA
+$${1}$$0
+endsnippet
+
+context "not math()"
+snippet dm "Display Math" bA
+$$
+$1
+$$
+$0
+endsnippet
+
+context "math()"
+snippet aa "alpha" wA
+\alpha
+endsnippet
+
+context "math()"
+snippet sr "^2" iA
+^{2}
+endsnippet
+
+context "math()"
+snippet // "Fraction" iA
+\frac{$1}{$2}$0
+endsnippet
+\end{minted}
+\end{minipage}
+
+\medskip
+如果使用 Obsidian 的 \texttt{LaTeX Suite} 插件（部分原生支持公式展开的编辑器如 WinC 也采用了类似规则），对应的配置更加紧凑（\texttt{t} 表示正文环境，\texttt{m} 表示数学环境，\texttt{A} 表示自动展开，\texttt{w} 表示整词匹配）：
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
+\begin{minted}[fontsize=\small]{javascript}
+[
+  { trigger: "mk", replacement: "$$0$$1", options: "tAw" },
+  { trigger: "dm", replacement: "$$\n\t$0\n$$$1", options: "tAw" },
+  { trigger: "aa", replacement: "\\alpha", options: "mAw" },
+  { trigger: "bb", replacement: "\\beta", options: "mAw" },
+  { trigger: "pp", replacement: "\\pi", options: "mAw" },
+  { trigger: "sr", replacement: "^{2}", options: "mA" },
+  { trigger: "rd", replacement: "^{$0}$1", options: "mA" },
+  { trigger: "//", replacement: "\\frac{$0}{$1}$2", options: "mA" },
+  { trigger: "sq", replacement: "\\sqrt{$0}$1", options: "mA" },
+  { trigger: "infi", replacement: "\\int_{-\\infty}^{\\infty} $0", options: "mA" },
+]
+\end{minted}
+\end{minipage}
+
 \section{图、表、浮动体}
 
 在 \LaTeX 中，图表和其他浮动体（如表等）是通过浮动体来管理的。浮动体允许 \LaTeX 根据页面布局自动调整图表的位置，以确保文档的美观和可读性。
