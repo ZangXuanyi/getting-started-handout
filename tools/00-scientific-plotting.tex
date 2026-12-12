@@ -236,22 +236,24 @@ import matplotlib.pyplot as plt
 
 # 1. 全局出版级样式配置（建议单独封装为 plot_style.py 供全篇论文统一调用）
 plt.rcParams.update({
-    "font.family": "sans-serif",
-    "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-    "mathtext.fontset": "stixsans",  # 数学公式字体与无衬线正文协调
-    "font.size": 8,                  # 基础字号 8pt（适配 1:1 单栏物理尺寸）
-    "axes.labelsize": 8.5,
-    "axes.titlesize": 9,
-    "xtick.labelsize": 7.5,
-    "ytick.labelsize": 7.5,
-    "legend.fontsize": 7.5,
-    "axes.linewidth": 0.7,           # 坐标轴边框线宽
-    "xtick.direction": "in",         # 刻度线朝内，紧凑干练
+    "font.family": "serif",
+    "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
+    "mathtext.fontset": "stix",      # 数学公式字体与 Times New Roman 协调
+    "font.size": 8.5,                # 基础字号（适配 1:1 单栏物理尺寸）
+    "axes.labelsize": 9.0,
+    "axes.titlesize": 9.5,
+    "xtick.labelsize": 8.0,
+    "ytick.labelsize": 8.0,
+    "legend.fontsize": 8.0,
+    "axes.linewidth": 0.75,          # 四周全框坐标轴线宽
+    "xtick.direction": "in",         # 四周刻度线朝内，紧凑干练
     "ytick.direction": "in",
+    "xtick.top": True,               # 顶部与右侧同步显示朝内刻度（经典全框规范）
+    "ytick.right": True,
     "xtick.major.size": 3.0,
     "ytick.major.size": 3.0,
-    "xtick.major.width": 0.7,
-    "ytick.major.width": 0.7,
+    "xtick.major.width": 0.75,
+    "ytick.major.width": 0.75,
     "pdf.fonttype": 42,              # 关键！以 TrueType (Type 42) 嵌入字体
     "ps.fonttype": 42,               # 确保导入 Illustrator 时文字可直接编辑不乱码
 })
@@ -289,6 +291,7 @@ for cfg, mu, sd in zip(PALETTE, means, stds):
     ax.fill_between(steps, mu - sd, mu + sd, color=cfg["color"], alpha=0.16, linewidth=0)
 
 ax.set_xscale("log", base=2)
+ax.minorticks_off()                  # 关闭对数轴默认次刻度，保持四框刻度整洁
 ax.set_xticks(steps)
 ax.set_xticklabels([str(s) for s in steps])
 ax.set_xlabel("Training Batch Size")
@@ -296,8 +299,6 @@ ax.set_ylabel("Top-1 Accuracy (%)")
 ax.set_ylim(69, 96)
 ax.grid(True, linestyle="--", linewidth=0.45, color="#DADADA", alpha=0.8)
 ax.set_axisbelow(True)               # 确保网格线位于数据曲线底层
-ax.spines["top"].set_visible(False)  # 去除顶部与右侧冗余轴线
-ax.spines["right"].set_visible(False)
 ax.legend(frameon=False, loc="lower right")
 
 # 4. 紧凑裁剪白边，同时导出矢量 PDF 与 600 DPI PNG
