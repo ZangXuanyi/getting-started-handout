@@ -22,19 +22,19 @@
 
 \subsection{人眼阅读热力图与 F 型扫视理论（F-Pattern）}
 
-读者面对一页密密麻麻的学术论文或技术报告时，眼睛究竟是怎么看的？人机交互先驱 Jakob Nielsen（尼尔森诺曼集团，NN/g）利用红外眼动仪记录了成千上万名受试者阅读文本页面的注视轨迹与停留时长，叠加生成了著名的\textbf{人眼阅读热力图}，揭示了高密度文本阅读中最核心的 \textbf{F 型阅读模型（F-Shaped Pattern）}，如图 \ref{fig:f-pattern-heatmap}a 所示：
-
-\begin{figure}[!htb]
-  \centering
-  \includegraphics[width=0.86\textwidth]{plotting/f-pattern-heatmap.pdf}
-  \caption{人眼阅读眼动热力分布规律与学术页面标题黄金落位示意。(a) F 型阅读热力图（F-Pattern）：红色/橙色代表高密度注视区，读者首先聚焦顶部主标题并对首段前两行做完整横向精读（第一道长横），下移至次级锚点做较短的第二次横向扫视（第二道短横），随后视线紧贴版心左侧边缘垂直向下高速跳读寻找小节标题与关键词（左侧竖干），而页面右下角大段纯文本则成为易被略过的注视冷区；(b) 顺应眼动规律的标题与题注黄金锚点布局：章/主标题置于顶区视觉中心，二三级标题严守左侧阅读轴线零缩进左对齐并遵循“上宽下紧”间距，表题居上、图题居下，严禁页底孤行标题。}\label{fig:f-pattern-heatmap}
-\end{figure}
+读者面对一页密密麻麻的学术论文或技术报告时，眼睛究竟是怎么看的？人机交互先驱 Jakob Nielsen（尼尔森诺曼集团，NN/g）利用红外眼动仪记录了成千上万名受试者阅读文本页面的注视轨迹与停留时长，叠加生成了著名的\textbf{人眼阅读热力图}，揭示了高密度文本阅读中最核心的 \textbf{F 型阅读模型（F-Shaped Pattern）}（图 \ref{fig:f-pattern-heatmap}a 中红橙色代表高密度注视区，蓝灰色代表易被略过的注视冷区）：
 
 \begin{enumerate}
   \item \textbf{顶部峰值与第一道长横（1st Horizontal Bar）}：视线落入页面的第一站永远是顶部的总标题或章标题，随后对开篇导语或首段前两行做完整的自左向右横向精读，在热力图上部留下最红、最宽的第一条水平高热带。
   \item \textbf{中上部第二道短横（2nd Horizontal Bar）}：接着视线向下滑移一段距离，抓住第二个显著的小节标题或段首核心句进行第二次横向阅读；但此时读者的耐心已开始衰减，横向扫视往往读到行中便提前折返，形成一条比第一横明显更短的水平热力带。
   \item \textbf{左侧垂直主干（Left Vertical Stem）与右下盲区}：进入页面中下部后，读者大脑自动切换为高效的“跳读检索模式”——眼球几乎紧贴着\textbf{版心最左侧的垂直阅读轴线（Left Reading Axis）}自上而下直线滑行，只捕捉撞上这条左轴线的章节编号、加粗小标题或列表首词；而\textbf{页面中右下部缺乏视觉锚点的大段连续纯文字（俗称“文字砖墙，Wall of Text”）则沦为大片冷区}，在快速审阅中极易被整块跳过。
 \end{enumerate}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.86\textwidth]{plotting/f-pattern-heatmap.pdf}
+  \caption{人眼 F 型阅读热力图与学术页面标题黄金落位示意}\label{fig:f-pattern-heatmap}
+\end{figure}
 
 \begin{note}
   排版学中除了 \textbf{F 型模型}，还有一个常被提及的 \textbf{Z 型模型（或古腾堡对角线模型）}：即视线从左上角横向扫到右上角，再沿对角线滑到左下角，最后扫向右下角行动点。需要区分的是：\textbf{Z 型模型仅适用于“字极少、图极大”的海报、宣传页或 PPT 封面}；而一旦进入以文字论证为主的科研论文、实验报告、项目申请书，人眼便会立刻全面切回 \textbf{F 型模型}。切忌用排海报的花哨居中对齐手法去排学术长文正文！
