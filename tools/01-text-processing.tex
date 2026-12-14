@@ -29,6 +29,7 @@
   \includegraphics[width=0.8\textwidth]{comparison-of-typesetting.png}
   \caption{另一个比较图表（图源：OrangeX4）}
 \end{figure}
+而经过我们实测，\LaTeX{} 与 Word 的复杂度接近持平（也就是推荐从 Word 更换为 \LaTeX{} 排版的界限）在 150 页左右。在这个长度内，通过\textbf{规范化的 Word 使用}可以完成写作与基础排版。在超过 150 页后 Word 很难承受大量的交叉引用、图表格式从而变得较卡顿。此时如果需要更改一些\textbf{没有被规范化的内容}则需要花费大量精力。
 
 \section{Markdown}\label{sec:markdown}
 
@@ -164,7 +165,11 @@ Markdown 使用井号（\#）来表示标题。井号的数量表示标题的层
 $$ E=mc^2 $$
 \end{minted}
 
-大多数的 Markdown 编译器都会正确渲染 \LaTeX 公式，但是不排除少数编译器不支持渲染 \LaTeX 。一般而言，不支持渲染的编译器将会原样显示公式内容。开始写作前试试编辑器能否正常渲染公式总是好的选择。
+大多数的 Markdown 编译器都会正确渲染 \LaTeX{} 公式，但是不排除少数编译器不支持渲染 \LaTeX{}。一般而言，不支持渲染的编译器将会原样显示公式内容。开始写作前试试编辑器能否正常渲染公式总是好的选择。
+
+\begin{tip}
+  由于 Markdown 直接复用了 \LaTeX{} 的数学公式语法，日常记 Markdown 笔记与写 \LaTeX{} 文档可以共用同一套公式自动展开速打规则（例如输入 \texttt{mk} 展开为 \verb|$...$|，在公式内输入 \texttt{aa} 展开为 \verb|\alpha|）。具体介绍与示例详见第 \ref{sec:latex-fast-math} 节\nameref{sec:latex-fast-math}。
+\end{tip}
 
 \section{Typst}\label{sec:typst}
 

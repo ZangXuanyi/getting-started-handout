@@ -5,6 +5,9 @@
 *.bbl
 *.blg
 *.pdf
+!images/
+!images/**/
+!images/**/*.pdf
 *.synctex.gz
 *.run.xml
 *.bcf
@@ -13,3 +16,8 @@
 # minted cache
 _minted/
 .directory
+
+# LaTeX build intermediates
+*.fls
+*.xdv
+*.fdb_latexmk

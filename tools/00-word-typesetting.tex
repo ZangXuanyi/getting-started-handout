@@ -1,0 +1,324 @@
+% !TEX root = ../main.tex
+% !TEX program = lualatex
+\chapter{Word 科研排版}\label{chap:word-typesetting}
+
+在计算机学院的圈子里，调侃 Microsoft Word 几乎是一种“政治正确”——毕竟谁没经历过在毕业论文截稿前夜，往第三页插了一张图，结果后面四十页的表格、公式和页码瞬间雪崩的绝望时刻呢？
+
+然而回到现实的科研与大学生活中，\textbf{熟练掌握专业级 Word 排版依然是一项绕不开的硬核生存技能}：无论是大创项目申报书、国家自然科学基金本子、课程综合实验报告，还是医学、生物、化学、人文社科领域的绝大多数期刊投稿，乃至导师坚持要求用“修订模式”逐句批改的初稿，\texttt{.docx} 都是不可替代的法定交付格式。
+
+更关键的真相在于：\textbf{90\% 所谓的“Word 格式幽灵”，并不是软件本身的缺陷，而是使用者既不了解人类的阅读视觉规律，又把一款现代结构化排版引擎当成了上世纪的“机械打字机”来敲}。在动手点开任何菜单之前，我们先从排版学的底层视觉原理讲起，搞清楚什么样的版面才真正符合人眼生理直觉；随后再借助“样式 + 域 + 分节 + 宏自动化”这四项设置，让百页规模的学术长文档像代码一样优雅可控。
+
+\section{排版基础概念}
+
+很多人以为排版就是“把字塞进纸里、调个好看的字体”。事实上，优秀学术排版的本质是\textbf{视觉注意力引导工程}——你的版面必须在审稿人、导师或答辩评委翻开文档的前 5 秒钟内，顺应人眼的生理扫视本能，把文章的逻辑骨架毫无阻力地送进读者大脑。
+
+\subsection{版心、行长与基本原则}
+
+在正式排布标题与段落前，需要建立两个最基本的物理与视觉概念：
+\begin{itemize}
+  \item \textbf{版心、留白与行长}：纸张四周的页边距（天头、地脚、左右页边距）绝不是“浪费纸”，而是防止视线滑出纸面、缓解阅读压迫感的呼吸区。不少同学写课程报告为了省页数，喜欢把左右页边距改成 $0.8\ \text{cm}$、字号缩成小五号，结果一行塞下六十多个汉字——认知与眼动研究表明，\textbf{单行过长会导致人眼读完上一行末尾跳回下一行开头（换行回扫）时极易“串行”迷失}；反之单行过短又会频繁打断阅读节律。中文单栏学术排版的黄金舒适行长为\textbf{每行 $34\text{--}38$ 个汉字}（英文约为 $60\text{--}75$ 个字符），这正是标准 A4 纸（宽 $21\ \text{cm}$）配合左右各 $2.5\text{--}3.17\ \text{cm}$ 页边距与小四/五号字所自然形成的经典版心尺度。
+  \item \textbf{版式设计的四大基本原则}：经典设计学将清晰易读的版面归纳为四个核心维度：\textbf{对比}，标题与正文必须在字重、字体和字号上拉开鲜明梯度，忌讳“远看分不清哪行是标题”；\textbf{亲密性}（格式塔心理学“接近律”），物理空间越近的元素在逻辑上越属于同一组，因此\textbf{标题永远应当离它下方统领的正文更近、离上方刚结束的旧段落更远（即“上宽下紧”）}；\textbf{对齐}，页面上任何文字块和图表都应锚定在明确的隐形对齐轴线上；\textbf{重复}，全篇同级标题、三线表线宽与图注样式保持严格统一的视觉节律。
+\end{itemize}
+
+\subsection{阅读热力图与 F 理论}
+
+读者面对一页密密麻麻的学术论文或技术报告时，眼睛究竟是怎么看的？人机交互先驱 Jakob Nielsen 利用红外眼动仪记录了成千上万名受试者阅读文本页面的注视轨迹与停留时长，叠加生成了著名的\textbf{人眼阅读热力图}，揭示了高密度文本阅读中最核心的 \textbf{F 型阅读模型}（图 \ref{fig:f-pattern-heatmap}a 中红橙色代表高密度注视区，蓝灰色代表易被略过的注视冷区）：
+
+\begin{enumerate}
+  \item \textbf{顶部峰值与第一道长横}：视线落入页面的第一站永远是顶部的总标题或章标题，随后对开篇导语或首段前两行做完整的自左向右横向精读，在热力图上部留下最红、最宽的第一条水平高热带。
+  \item \textbf{中上部第二道短横}：接着视线向下滑移一段距离，抓住第二个显著的小节标题或段首核心句进行第二次横向阅读；但此时读者的耐心已开始衰减，横向扫视往往读到行中便提前折返，形成一条比第一横明显更短的水平热力带。
+  \item \textbf{左侧垂直主干与右下盲区}：进入页面中下部后，读者大脑自动切换为高效的“跳读检索模式”——眼球几乎紧贴着\textbf{版心最左侧的垂直阅读轴线}自上而下直线滑行，只捕捉撞上这条左轴线的章节编号、加粗小标题或列表首词；而\textbf{页面中右下部缺乏视觉锚点的大段连续纯文字（俗称“文字砖墙”）则沦为大片冷区}，在快速审阅中极易被整块跳过。
+\end{enumerate}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.86\textwidth]{plotting/f-pattern-heatmap.pdf}
+  \caption{人眼 F 型阅读热力图与页面标题位置示意}\label{fig:f-pattern-heatmap}
+\end{figure}
+\FloatBarrier
+
+\begin{note}
+  排版学中除了 \textbf{F 型模型}，还有一个常被提及的 \textbf{Z 型模型（或古腾堡对角线模型）}：即视线从左上角横向扫到右上角，再沿对角线滑到左下角，最后扫向右下角行动点。需要区分的是：\textbf{Z 型模型仅适用于“字极少、图极大”的海报、宣传页或 PPT 封面}；而一旦进入以文字论证为主的科研论文、实验报告、项目申请书，人眼便会立刻全面切回 \textbf{F 型模型}。切忌用排海报的花哨居中对齐手法去排学术长文正文！
+\end{note}
+
+\subsection{标题的摆放位置}
+
+看懂了图 \ref{fig:f-pattern-heatmap}a 的眼动热力图，原本死记硬背的学术排版国标规范瞬间就有了极其清晰的科学解释。如图 \ref{fig:f-pattern-heatmap}b 所示，不同层级的标题应当精准卡位在人眼最省力的视觉锚点上：
+
+\begin{enumerate}
+  \item \textbf{文档总标题与一级章标题}：
+  \begin{itemize}
+    \item \textbf{论文总标题 / 每一章的一级标题（如“第一章 绪论”）}必须放在页面的\textbf{正上方高热区}（上方留出充足的天头与段前留白，绝不可憋屈地夹在上一章残余文字的半腰处——因此一级章标题必须设置\textbf{“段前分页”}）。
+    \item 在水平位置上，中文学位论文、专著与公文传统推荐\textbf{水平居中对齐}：因为此时章标题独占页面顶部，左右两侧大面积留白反而能把居中标题烘托为唯一的对称视觉焦点，庄重醒目；而在现代英文国际期刊与紧凑型技术报告中，也十分流行\textbf{大字号加粗顶左对齐}，直接将章标题钉在 F 型主干的左上起点。两种方式皆可，但全篇必须统一。
+  \end{itemize}
+  \item \textbf{二级、三级小节标题}：
+  \begin{itemize}
+    \item 这是新手写 Word 报告最容易踩的审美大坑：很多同学受正文“首行缩进 2 字符”惯性影响，把 \texttt{1.1}、\texttt{1.1.1} 小标题也缩进了两格，甚至把二级、三级标题统统设成居中！
+    \item 请对照 F 型热力图思考：读者向下高速扫读时，视线正沿着左侧边缘直线滑落。如果二、三级标题\textbf{严格顶左对齐（零缩进）}，醒目的黑体编号 \texttt{1.1}、\texttt{1.1.1} 就会像高速公路边整齐的路牌一样精准撞进读者视野，3 秒钟就能摸清整页的论证脉络；反之，如果你把小标题缩进两格，它就会淹没在普通段落的首行缩进里难以分辨；如果你把二三级小标题全部居中，读者的眼球每读完一段就得被迫从左边跳到页面正中间去找下一个标题，阅读体验极其割裂疲惫！
+    \item 同时务必贯彻格式塔接近律的\textbf{“上宽下紧”间距法则}：二级、三级标题的\textbf{段前间距应当约为段后间距的 2 倍}（例如段前 $12\ \text{磅}$、段后 $6\ \text{磅}$），在视觉上明确宣告“我是下面这段话的领头羊，不是上面那段话的尾巴”。
+  \end{itemize}
+  \item \textbf{图表标题（题注）}：
+  \begin{itemize}
+    \item 为什么学术出版界一致规定\textbf{表格标题必须放在表格正上方，而插图标题必须放在插图正下方}？这同样源于眼动认知顺序：表格是抽象的二维符号矩阵，读者必须\textbf{自上而下先读到表名}（明确统计对象与单位）和表头列名，才能读懂下方单元格里的数字；而科研插图具有强烈的几何与色彩吸睛效应，读者翻过一页时眼球会\textbf{不由自主地先跳进图像中心看趋势}，看完图像后视线顺势下移，正好在图底接住图注的细节说明！两者均应水平居中对齐，字号比正文小半号至一号（如正文小四 $12\ \text{pt}$ 配题注五号 $10.5\ \text{pt}$）以示主次。
+  \end{itemize}
+  \item \textbf{避免页底孤行标题与大段纯文字}：
+  \begin{itemize}
+    \item 页面最底端最后一行是眼动扫视的最冷盲区。如果一个小节标题孤零零挂在当前页最后一行、正文却翻到了下一页（俗称“孤行标题”），不仅彻底违背了格式塔接近律，更极易被读者直接漏看——因此在 Word 中所有级别的标题以及“表上题注”都必须绑定\textbf{“与下段同页”}属性。
+    \item 此外，若连续两整页没有任何小标题、列表或图表，整页就会退化为令人生畏的“文字砖墙”。建议每 $300\text{--}500$ 字或每跨一页合理提炼一个信息明确的左对齐小标题（或采用加粗段首引导词的项目符号列表），为读者的 F 型扫视持续提供落脚锚点。
+  \end{itemize}
+\end{enumerate}
+
+\section{结构化排版基础}
+
+新手用 Word 写报告的典型姿势是：每写到一个小节标题，就用鼠标选中这行字，手动去工具栏点一下“黑体”、选一下“三号字”、点一下“加粗”，再敲几个回车留出空隙。这种做法在排版学中称为\textbf{直接格式化}，相当于写前端网页不用 CSS 类，而是在成百上千个标签里手写内联样式——一旦学校教务处通知“所有二级标题字号改为四号、段前间距改为 0.5 行”，你就只能从第 1 页翻到第 100 页逐个手改，漏改一处就是格式事故。
+
+正确的工程化思维是\textbf{内容与样式彻底分离}：正文只管表达“这句话在逻辑上是正文、是一级标题、还是图题注”，而把所有的字体、字号、缩进、段间距规则统统封装进对应的\textbf{样式}里。修改某一级样式的定义，全篇数百处同级内容在 0.1 秒内同步生效，目录与交叉引用也随之自动生成。
+
+在正式动笔排版前，请先打开 Word 界面上的三个关键视图开关，让文档的底层结构完全透明化：
+\begin{enumerate}
+  \item \textbf{开启“显示/隐藏编辑标记”}（快捷键 \texttt{Ctrl + Shift + 8}，即“开始”选项卡上的 \texttt{\P} 图标）：开启后，半角空格显示为小圆点、全角空格显示为空心方框、换行符（\texttt{Shift + Enter}）显示为向下折弯箭头、段落标记（\texttt{Enter}）显示为回车箭头，所有的分页符与分节符更是一目了然。几乎所有莫名其妙的空行和缩进错位，打开编辑标记后都能在一秒钟内揪出真凶。
+  \item \textbf{开启“导航窗格”}（勾选“视图 $\to$ 导航窗格”，或按 \texttt{Ctrl + F} 切到“标题”页）：左侧会实时渲染出整篇论文的大纲树，既能随时检查标题层级是否错乱，又能直接拖拽某个章节实现整节搬移。
+  \item \textbf{调出“样式窗格”}（快捷键 \texttt{Ctrl + Alt + Shift + S}）：将常用样式列表固定在右侧，后续排版全程点击样式名赋格式，彻底戒掉手动刷格式刷的坏习惯。
+\end{enumerate}
+
+\begin{warning}
+  \textbf{长文档排版常见误区：}
+  \begin{itemize}
+    \item \textbf{严禁连敲空格凑首行缩进或居中对齐}：不同字体、不同字号及中西文混排下空格宽度并不恒定，增删文字后缩进必定歪斜。首行缩进必须通过段落设置中的\textbf{“特殊格式：首行缩进 2 字符”}实现。
+    \item \textbf{严禁连敲十几个回车把下一章顶到新的一页}：只要前面多写两行字，后面整章顶部就会多出半页大白框。强制换页请按 \texttt{Ctrl + Enter} 插入\textbf{分页符}，或直接在一级标题样式中勾选\textbf{“段前分页”}。
+    \item \textbf{严禁纯手敲章节号、图表号与文献角标}：诸如“图 2-3”“表 4-1”“[12]”一旦手写，中间只要插删任何一项，全文编号就会陷入连环改错的地狱。一切连续编号都必须交由多级列表、题注域和文献管理插件自动维护。
+  \end{itemize}
+\end{warning}
+
+\section{样式与多级列表}
+
+\subsection{常用样式配置}
+
+拿到一篇论文或报告任务时，最高效的顺序不是边写边调格式，而是先花 10 分钟配置好一套干净的样式模板（可另存为 \texttt{.dotx} 模板反复复用）。以国内高校学位论文与中文核心期刊的典型规范为例，核心样式的推荐参数如表 \ref{tab:word-styles} 所示。
+
+\begin{table}[!htb]
+  \centering
+  \caption{常用文档样式配置参考}\label{tab:word-styles}
+  \begin{tabular}{p{0.14\textwidth}p{0.24\textwidth}p{0.24\textwidth}p{0.26\textwidth}}
+    \toprule
+    \textbf{样式名称} & \textbf{中西文字体与字号} & \textbf{对齐与缩进} & \textbf{行距、段间距与分页控制} \\
+    \midrule
+    正文 & 中文宋体 + 西文 Times New Roman，小四（$12\ \text{pt}$） & 两端对齐，首行缩进 $2$ 字符 & $1.25\text{--}1.5$ 倍行距（或固定值 $20\ \text{pt}$），段前段后 $0$ \\
+    标题 1（章） & 中文黑体 + 西文 Arial/Times，三号（$16\ \text{pt}$）加粗 & 居中（或左对齐），无缩进 & 单倍行距，段前 $18\ \text{pt}$、段后 $12\ \text{pt}$，勾选\textbf{段前分页} \\
+    标题 2（节） & 中文黑体 + 西文 Arial/Times，四号（$14\ \text{pt}$）加粗 & 左对齐，无缩进 & 单倍行距，段前 $12\ \text{pt}$、段后 $6\ \text{pt}$，勾选\textbf{与下段同页} \\
+    标题 3（小节） & 中文黑体/楷体 + 西文 Times，小四（$12\ \text{pt}$）加粗 & 左对齐，无缩进 & $1.25$ 倍行距，段前 $6\ \text{pt}$、段后 $6\ \text{pt}$，勾选\textbf{与下段同页} \\
+    图表题注 & 中文黑体/宋体 + 西文 Times，五号（$10.5\ \text{pt}$） & 居中对齐，无缩进 & 单倍行距，图注段后 $6\ \text{pt}$，表注段前 $6\ \text{pt}$ 且\textbf{与下段同页} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+在配置样式时，有三个决定成败的细节技巧：
+
+\begin{enumerate}
+  \item \textbf{中西文字体自动分流}：很多同学写完论文后全选改成“宋体”，结果英文和数字全变成了难看的宋体西文字符，又苦苦搜寻正则表达式批量刷回 Times New Roman。其实在右键“修改样式 $\to$ 左下角格式 $\to$ 字体”对话框中，Word 原生就将\textbf{“中文字体”}与\textbf{“西文字体”}分开设置！只要在“正文”样式里把中文字体设为“宋体”、西文字体设为“Times New Roman”，此后你打出的每一个汉字自动是宋体，每一个英文字母和阿拉伯数字自动是 Times New Roman，全程无需人工干预。
+  \item \textbf{消灭“孤立页尾标题”与“图片被腰斩”}：在“标题 1/2/3”以及“表题注”的样式段落设置中，切换到\textbf{“换行和分页”}选项卡，务必勾选\textbf{“与下段同页”}和\textbf{“段中不分页”}。这样当某个小节标题恰好落在一页的最后一行时，Word 会自动将它连同下一段正文一起推到下一页顶端，绝不会出现“标题孤零零挂在页底、正文在下一页”的低级排版错误。
+  \item \textbf{警惕“固定值行距”吞噬公式与插图}：不少学校模板要求正文采用“固定值 20 磅”行距。一旦你在正文段落中插入了上下较高的分式或嵌入型图片，图片和公式的上半截就会被硬生生削掉！
+  \begin{itemize}
+    \item 对于\textbf{独立插图}：绝不要直接沿用带首行缩进和固定值行距的“正文”样式！应专门新建一个\textbf{“插图行”样式}（居中对齐、无首行缩进、\textbf{单倍行距}），所有图片所在段落统一点选该样式，既不会偏右两字符（新手图片居中总是视觉偏右的元凶就是忘了清掉首行缩进 2 字符！），也绝不会被截断。
+    \item 对于\textbf{含大型行内公式的正文段落}：尽量将复杂分式写成斜杠形式（如 $(a+b)/c$）或改为独立行间公式；若模板允许，正文采用“$1.25$ 倍”或“最小值 $20$ 磅”行距可从根源避免截断。
+  \end{itemize}
+\end{enumerate}
+
+\subsection{多级列表与自动目录}
+
+如果直接用工具栏上的普通“自动编号”，在跨章节后很容易出现“第二章的小节编号顺着第一章继续排成 1.6”或者“一回车缩进飞出十万八千里”的灾难。唯一稳健的正解是\textbf{将多级列表与标题样式永久双向绑定}：
+
+\begin{enumerate}
+  \item 点击“开始 $\to$ 段落组中的\textbf{多级列表}图标 $\to$ \textbf{定义新的多级列表}”，点击对话框左下角的\textbf{“更多 >>”}展开完整面板；
+  \item 选中左侧级别 \texttt{1}：在右侧\textbf{“将级别链接到样式”}下拉框中选择\textbf{“标题 1”}；在“输入编号的格式”中在灰底自动数字前后敲入固定汉字（如 \texttt{第[1]章} 或 \texttt{[1]}）；将\textbf{“编号之后”}由默认的“制表符”改为\textbf{“空格”}（彻底避免制表位过宽导致标题中间空出一大截），并将“文本缩进位置”和“对齐位置”均归零；
+  \item 选中左侧级别 \texttt{2}：链接到样式\textbf{“标题 2”}，勾选“正规形式编号”（确保即使一级标题用的是中文“第一章”，二级编号也会自动转为阿拉伯数字 \texttt{1.1} 而非“一.1”），通过“包含的级别编号来自：级别 1”拼出 \texttt{1.1} 格式，编号之后同样设为“空格”；
+  \item 依此类推配置好级别 \texttt{3}（链接到“标题 3”，格式 \texttt{1.1.1}），点击确定。
+\end{enumerate}
+
+绑定完成后，你在文档任何位置把某一行点选为“标题 2”，它就会自动带上当前章对应的 \texttt{x.y} 编号；在导航窗格把整个第二章拖到第三章后面，全篇几十个大小章节的编号瞬间自动重排！此时把光标放在目录页，点击“引用 $\to$ 目录 $\to$ 自定义目录”（显示级别一般设为 3 级）即可一键生成目录；正文修改后右键目录选择\textbf{“更新域 $\to$ 更新整个目录”}（或选中按 \texttt{F9}）即可同步最新页码。
+
+\section{分节符、页眉页脚与页码}
+
+几乎所有毕业论文和正式技术报告都会提出如下版式要求：
+\begin{quote}
+  \textbf{封面与独创性声明无页眉、无页码；中英文摘要与目录页采用大写罗马数字（I, II, III...）编页；正文从第一章第 1 页重新以阿拉伯数字（1, 2, 3...）从 1 开始编页，且每一章的页眉自动显示本章章名。}
+\end{quote}
+
+很多同学为了实现这个需求，不惜把一篇论文拆成 \texttt{封面.docx}、\texttt{目录.docx}、\texttt{正文.docx} 三个文件分别转 PDF 再拼起来——结果目录根本没法自动抓取正文页码！其实在同一个 Word 文档内，只需严格遵循下面这套\textbf{“分节四步法”}，两分钟就能一次搞定：
+
+\begin{enumerate}
+  \item \textbf{第一步：精准插入“分节符（下一页）”}。注意不是分页符！分页符只是换一张纸，前后依然共享同一套页眉页脚；只有\textbf{分节符}才能隔离出独立的版面控制域。将光标置于封面（或声明页）最后一个字符末尾，点击“布局 $\to$ 分隔符 $\to$ 分节符：\textbf{下一页}”；再将光标置于目录末尾，同样插入一个“分节符：下一页”。至此，整篇文档被干净地划分为\textbf{第 1 节（前置无码区）}、\textbf{第 2 节（罗马数字区）}和\textbf{第 3 节（正文阿拉伯数字区）}。
+  \item \textbf{第二步：斩断“链接到前一节”（最关键的一步！）}。双击进入第 2 节的页眉编辑状态，此时功能区“页眉和页脚”选项卡中\textbf{“链接到前一节”}默认处于高亮按下状态——点击它将其\textbf{取消高亮}！接着滚动到第 2 节的\textbf{页脚}，同样取消高亮“链接到前一节”。然后进入第 3 节的页眉和页脚，重复执行取消“链接到前一节”。
+  \begin{caution}
+    务必牢记：\textbf{页眉与页脚的“链接到前一节”开关是各自独立的！}如果你勾选了“奇偶页不同”，那么\textbf{奇数页页眉、偶数页页眉、奇数页页脚、偶数页页脚}这四处的“链接到前一节”也必须分别独立取消！但凡漏点一处，你在第 3 节删改页眉就会把第 1 节的封面也一起连坐改乱。
+  \end{caution}
+  \item \textbf{第三步：按节设置页码格式与起始值}。将光标停在第 2 节页脚，点击“页眉和页脚 $\to$ 页码 $\to$ 页面底端”插入页码，再点击“页码 $\to$ \textbf{设置页码格式}”，将编号格式选为 \texttt{I, II, III, ...}，勾选下方\textbf{“页码编号：起始页码 1（I）”}；随后将光标移至第 3 节正文页脚，同样打开“设置页码格式”，编号格式选 \texttt{1, 2, 3, ...}，勾选\textbf{“起始页码：1”}。此时三节页码各行其道、井然有序。
+  \item \textbf{第四步：用 \texttt{StyleRef} 域让页眉自动跟随当前章标题}。正文有十章，难道要插十个分节符手动敲十遍章名吗？完全不需要！在第 3 节正文页眉中，点击“插入 $\to$ 文档部件 $\to$ \textbf{域}”，在域名列表中找到 \textbf{\texttt{StyleRef}}，右侧样式名选择\textbf{“标题 1”}后点击确定（若希望同时提取编号与标题文字，可先插一次勾选“插入段落编号”的 \texttt{StyleRef}，空一格再插一次不勾选的 \texttt{StyleRef}）。此后无论章节怎么增删换页，每一页的页眉都会像 \LaTeX{} 的 \verb|\leftmark| 一样自动抓取当前页所属的一级标题！
+\end{enumerate}
+
+\section{插图、表格与交叉引用}
+
+\subsection{插图格式与排版}
+
+在 Word 中插入上一章绘制的科研图表时，请养成三项专业习惯：
+\begin{itemize}
+  \item \textbf{永久关闭当前文档的图像自动压缩}：Word 默认会在保存文件时将高分辨率图片偷偷降采样至 $220\ \text{PPI}$。打开“文件 $\to$ 选项 $\to$ 高级 $\to$ 图像大小和质量”，勾选\textbf{“不压缩文件中的图像”}，并将默认分辨率设为“高保真”。
+  \item \textbf{优先插入 \texttt{.svg} 或 \texttt{.emf} 矢量图}：Microsoft Office 2019 / Microsoft 365 及以上版本已原生支持直接拖入 \texttt{.svg} 矢量图，不仅文档体积小，而且导出 PDF 后依然保持纯矢量无限清晰（注意：插入 \texttt{.pdf} 到 Word 会被强制栅格化转为模糊位图，因此给 Word 准备的矢量图应导出为 \texttt{.svg} 或 \texttt{.emf}）。
+  \item \textbf{锁死“嵌入型”环绕与隐形网格拼图}：千万不要图一时拖拽痛快把图片设为“四周型”或“浮于文字上方”——浮动对象的锚点一旦随段落跨页，图片就会满篇乱跳。单张图片一律保持默认的\textbf{“嵌入型”}并应用前文提到的“插图行”居中样式；当需要并排摆放 \texttt{(a)}、\texttt{(b)} 两张或多张子图时，最稳固的做法是插入一个\textbf{无边框表格}（例如 2 行 2 列，上行放两张嵌入型子图，下行居中放 \texttt{(a) 子图一说明} 与 \texttt{(b) 子图二说明}，表格属性取消“自动重调尺寸以适应内容”），无论前面怎么改字，多子图阵列永远稳如磐石。
+\end{itemize}
+
+\subsection{三线表与跨页表头}
+
+学术论文严禁使用带有密集网格竖线和彩色斑马纹的默认表格，全篇表格应统一排为简洁清爽的\textbf{学术三线表}：
+\begin{enumerate}
+  \item 插入普通表格并填好数据，全选表格后先在“开始 $\to$ 边框”中选择\textbf{“无框线”}清空所有线条；
+  \item 保持全表选中，打开“边框和底纹”，线型选实线、宽度选 \textbf{$1.5\ \text{磅}$}，在右侧预览示意图中仅点击开启\textbf{上框线（顶线）}与\textbf{下框线（底线）}；
+  \item 单独选中第一行（表头行），打开“边框和底纹”，将宽度改为 \textbf{$0.5\ \text{磅}$}（或 $0.75\ \text{磅}$），仅点击开启该行的\textbf{下框线（栏目线）}，标准三线表即刻成型（可在“表格设计 $\to$ 新建表格样式”中将其保存下来，以后所有表格一点即用）。
+  \item 表内单元格对齐建议设为“水平居中 + 垂直居中”；若遇到较长表格跨页，切勿手动把表切成两半！只需选中表头第一行，右键“表格属性 $\to$ 行”，勾选\textbf{“在各页顶端以标题行形式重复出现”}（同时取消勾选“允许跨页断行”防止单行文字被撕成两页），Word 就会在跨页处自动为你补齐表头和顶线。
+\end{enumerate}
+
+\subsection{题注与交叉引用}
+
+想要彻底告别手动改图号的噩梦，请全程使用“题注 + 交叉引用”组合拳：
+\begin{itemize}
+  \item \textbf{插入自动编号题注}：选中图片或表格，点击“引用 $\to$ \textbf{插入题注}”。若默认标签只有英文 \texttt{Figure}，点击“新建标签”创建中文标签\textbf{\texttt{图}}或\textbf{\texttt{表}}（若要求按章编号如 \texttt{图 3-1}，点击“编号 $\to$ 勾选\textbf{包含章节号}”，前提是你的章标题已经按前文方法绑定了多级列表）。
+  \item \textbf{正文动态交叉引用}：在正文中需要写出“如图 3-1 所示”的位置，点击“引用 $\to$ \textbf{交叉引用}”，引用类型选“图”，\textbf{引用内容务必选“仅标签和编号”}（否则会把整句长长的图注文字全部塞进正文！），勾选“插入为超链接”，双击目标图注即可。
+\end{itemize}
+
+\begin{tip}
+  Word 中的目录、题注、交叉引用本质上都是动态计算的\textbf{“域代码”}（按 \texttt{Alt + F9} 可在显示结果与底层域代码如 \texttt{\{ SEQ 图 \textbackslash* ARABIC \}} 之间切换）。当你增删或调换了某张图的顺序后，只需按下 \textbf{\texttt{Ctrl + A}} 全选整篇文档，再按一下 \textbf{\texttt{F9}}（笔记本键盘通常为 \texttt{Fn + F9}），全文所有的图号、表号、正文引用和目录页码就会在瞬间全部重新计算对齐！
+\end{tip}
+
+\section{数学公式与参考文献}
+
+\subsection{常用公式编辑工具}
+
+Word 中输入数学公式并实现“公式居中 + 右侧自动编号”，主要有\textbf{Word 自带原生公式}、\textbf{AxMath} 和 \textbf{MathType} 三种工具。选型逻辑非常简单：\textbf{日常报告与跨设备多人协作首选免费免插件、行距兼容性最好的 Word 自带公式；重度公式推导的硕博论文推荐支持 \LaTeX{} 自动补全且能一键互转格式的国产买断制工具 AxMath；仅当投稿的传统期刊明确强制要求 OLE 公式对象时才使用 MathType}。三者的核心实操要点如下：
+
+\begin{description}
+  \item[Word 自带原生公式] 按 \textbf{\texttt{Alt + =}} 唤出公式框，可在顶部“公式”栏左上角切换 \textbf{\texttt{UnicodeMath}}（如敲 \texttt{(a+b)/c} 加空格变分式）与 \textbf{\texttt{\{\} LaTeX}} 模式（直接敲 \texttt{\textbackslash{}frac\{a\}\{b\}} 回车编译）。实现“居中 + 右编号”有两种常用做法：
+  \begin{enumerate}
+    \item \textbf{\texttt{\#} 号分隔符法}：在无缩进新行按 \texttt{Alt + =}（切为 \texttt{UnicodeMath} 模式），公式末尾敲入 \texttt{\#(1)}（数字处可插题注 \texttt{SEQ} 域）后直接回车，公式即自动居中、编号贴右；
+    \item \textbf{三列无边框隐形表格法}：建一个列宽为 \textbf{$15\% + 70\% + 15\%$} 的 1 行 3 列无边框表格，中列居中放公式、右列右对齐放自动题注，按 \texttt{Alt + F3} 存入“自动图文集”一键复用，跨平台版式 $100\%$ 稳固。
+  \end{enumerate}
+  \item[AxMath] 双击面板既可点选符号，也可切入底部 \LaTeX{} 代码框享受实时命令补全与预览。在 Word 顶部 \texttt{AxMath} 选项卡中配好 \texttt{(章-序号)} 格式后，点击\textbf{“右编号公式”}与\textbf{“插入公式引用”}即可全自动管理按章编号与交叉引用；外发无插件电脑或改投英文期刊前，可通过\textbf{“公式转换”}一键将全文公式批量转为 Word 原生 OMML 公式或纯 \LaTeX{} 代码。
+  \item[MathType] 在编辑窗口 \texttt{Preferences $\to$ Workspace Preferences} 中勾选 \texttt{Allow TeX language input from the keyboard} 后即可直接盲敲 \TeX{} 代码；使用 Word 菜单栏的 \textbf{\texttt{Right-numbered}} 配合每章开头的 \texttt{Insert Break} 实现按章右编号。遇到两大常见排版问题时：
+  \begin{enumerate}
+    \item \textbf{批量统一字号}：在一个公式的 \texttt{Size $\to$ Define} 中设好标准磅值并导出为 \texttt{.eqp} 文件，回到 Word 点击 \texttt{Format Equations} 载入即可十秒刷齐全篇公式大小；
+    \item \textbf{修复行距暴增与错位}：选中所在段落，在“段落”设置中取消勾选“如果定义了文档网格，则对齐到网格”，并将“中文版式 $\to$ 文本对齐方式”设为\textbf{“居中”}。
+  \end{enumerate}
+\end{description}
+
+\subsection{使用 Zotero 管理参考文献}
+
+与公式编号同理，任何超过 10 篇参考文献的学术文档都绝不应该手写 \texttt{[1], [2]}。强烈推荐使用免费开源的文献管理神器 \textbf{\href{https://www.zotero.org/}{Zotero}}（安装后会自动在 Word 顶部菜单栏注入 \texttt{Zotero} 选项卡）：
+\begin{itemize}
+  \item 正文引用处点击 \textbf{\texttt{Add/Edit Citation}}，搜索标题或作者回车即可自动插入角标；在文末“参考文献”标题下点击一次 \textbf{\texttt{Add/Edit Bibliography}} 即可自动生成完整文献表，随正文增删实时重排序号；
+  \item 当按国标 \texttt{GB/T 7714-2015} 排好的中文稿件需要改投 \texttt{IEEE}、\texttt{APA} 或 \texttt{Nature} 格式期刊时，只需打开 \textbf{\texttt{Document Preferences}} 切换引文样式，全篇几百处角标与卷期页码会在 3 秒内全自动重构完毕。
+\end{itemize}
+
+\FloatBarrier
+\section{进阶：宏的使用与录制}
+
+身为学过计算机思维的读者，当你面临“论文里有 65 张插图需要统一把宽度改成 $12\ \text{cm}$ 并居中”，或者“有 30 张实验数据表需要逐个改成顶底 $1.5\ \text{磅}$、栏目线 $0.75\ \text{磅}$ 的学术三线表”时，千万不要认命地去点几百次鼠标——Word 内部其实隐藏着一套完整的自动化引擎：\textbf{宏与 VBA 脚本}。
+
+在使用宏之前，建议先打开“文件 $\to$ 选项 $\to$ 自定义功能区”，在右侧主选项卡列表中勾选\textbf{“开发工具”}（或者直接记住两组万能快捷键：\textbf{\texttt{Alt + F8}} 打开宏运行/管理面板，\textbf{\texttt{Alt + F11}} 打开底层 VBA 代码编辑器）。
+
+\subsection{录制宏与绑定快捷键}
+
+对于日常高频重复的一连串菜单点击操作（例如“将选中的英文术语设为斜体 + Times New Roman + 深蓝色”，或“一键插入配置好列宽配比的三列无边框公式表格”），你甚至一行代码都不用写，直接像录磁带一样让 Word 记住你的动作即可：
+
+\begin{enumerate}
+  \item 点击“视图 $\to$ 宏 $\to$ \textbf{录制宏}”（或“开发工具 $\to$ 录制宏”）；
+  \item 在弹出窗口中为宏起一个纯字母或中文名称（注意不能包含空格或连字符，如 \texttt{InsertEqTable}），将“将宏保存在”选为\textbf{“所有文档（Normal.dotm）”}，然后点击大大的\textbf{“键盘”}图标，在“请按新快捷键”框里按下一组不冲突的组合键（如 \texttt{Alt + Shift + E}）并点击“指定 $\to$ 关闭”；
+  \item 此时鼠标指针旁会出现一个小磁带图标，代表正在录制。按部就班执行一遍你要固化的排版动作，完成后点击“开发工具 $\to$ \textbf{停止录制}”（或状态栏左下角的方形停止按钮）。此后在任何文档中按下刚刚绑定的快捷键，Word 就会在瞬间重放整套操作！
+\end{enumerate}
+
+\begin{note}
+  录制宏时有一个新手必踩的限制：\textbf{录制状态下鼠标在正文编辑区无法直接点击或拖拽框选文字}（鼠标只能点击顶部功能区菜单和对话框按钮）。因此在录制涉及移动光标或选中文本的动作时，请全程使用键盘上的方向键、\texttt{Home} / \texttt{End} 以及 \texttt{Shift + 方向键} 来完成精准选区。
+\end{note}
+
+\subsection{使用 VBA 脚本批量排版}
+
+录制宏适合针对“当前光标处单个对象”的操作；而如果想要\textbf{一次性遍历整篇文档的所有图片或所有表格执行批量规范化}，只需按 \textbf{\texttt{Alt + F11}} 打开 VBA 编辑器，在左侧右键 \texttt{Normal} 选择\textbf{“插入 $\to$ 模块”}，将现成的 VBA 脚本粘贴进去，按 \textbf{\texttt{F5}}（或回到 Word 按 \texttt{Alt + F8} 选中运行），一秒钟就能干完别人半天的手工活！
+
+下面提供两个在科研长文档定稿时出场率极高的开箱即用宏脚本：
+
+\begin{minted}{vbnet}
+' 实用宏 1：一键将全文所有嵌入型插图统一缩放到固定宽度（如 12 厘米）并清除缩进居中
+Sub NormalizeAllFigures()
+    Dim shp As InlineShape
+    For Each shp In ActiveDocument.InlineShapes
+        If shp.Type = wdInlineShapePicture Then
+            shp.LockAspectRatio = msoTrue                 ' 锁定原始纵横比防变形
+            shp.Width = CentimetersToPoints(12)           ' 统一设定物理宽度为 12 cm
+            With shp.Range.ParagraphFormat
+                .CharacterUnitFirstLineIndent = 0         ' 清除导致图片偏右的首行缩进
+                .FirstLineIndent = 0
+                .Alignment = wdAlignParagraphCenter       ' 图片所在段落严格居中
+                .LineSpacingRule = wdLineSpaceSingle      ' 单倍行距，防止固定值行距削顶
+            End With
+        End If
+    Next shp
+    MsgBox "全文插图尺寸与居中格式已批量规范化完毕！", vbInformation
+End Sub
+
+' 实用宏 2：一键将全文所有数据表格批量转换为标准学术三线表（含跨页重复标题行）
+Sub FormatAllThreeLineTables()
+    Dim tbl As Table
+    For Each tbl In ActiveDocument.Tables
+        ' 1. 先清空表格全部内外边框
+        tbl.Borders.Enable = False
+        ' 2. 设置表格顶线与底线为 1.5 磅实线
+        With tbl.Borders(wdBorderTop)
+            .LineStyle = wdLineStyleSingle
+            .LineWidth = wdLineWidth150pt
+        End With
+        With tbl.Borders(wdBorderBottom)
+            .LineStyle = wdLineStyleSingle
+            .LineWidth = wdLineWidth150pt
+        End With
+        ' 3. 设置第一行（表头）下方的栏目线为 0.75 磅实线，并开启跨页自动重复表头
+        With tbl.Rows(1)
+            .Borders(wdBorderBottom).LineStyle = wdLineStyleSingle
+            .Borders(wdBorderBottom).LineWidth = wdLineWidth075pt
+            .HeadingFormat = True
+        End With
+        tbl.Rows.Alignment = wdAlignRowCenter             ' 表格整体水平居中
+    Next tbl
+    MsgBox "全文表格已一键格式化为标准学术三线表！", vbInformation
+End Sub
+\end{minted}
+
+\begin{caution}
+  \textbf{使用批量宏的注意事项：}
+  \begin{itemize}
+    \item \textbf{运行前先另存备份}：VBA 循环修改上百个对象的动作可能会填满或绕过撤销栈，有时无法靠一次 \texttt{Ctrl + Z} 彻底回退（尤其当你的文档封面里也放了校徽图片或排版定位用的隐形表格时，全表遍历宏可能会把隐形定位表也加上上下横线！）。因此跑全篇批量宏之前，务必先 \texttt{Ctrl + S} 并复制一份备份文件。
+    \item \textbf{提交稿件保持 \texttt{.docx} 纯净格式}：把宏保存在本机的全局模板 \texttt{Normal.dotm} 中供自己调用即可，外发给导师或上传期刊投稿系统的文档请始终保存为标准的无宏 \textbf{\texttt{.docx}} 格式（而非带宏的 \texttt{.docm}），以免被对方邮箱或投稿系统当作潜在宏病毒拦截；同时，切勿对网络下载的来历不明文档随意点击“启用宏”。
+  \end{itemize}
+\end{caution}
+
+\section{审阅协作与导出 PDF}
+
+科研写作极少一稿过关，与导师或合作者反复交互改稿时，切忌直接在别人的原稿上静默删改然后发回一个叫 \texttt{论文终稿\_最终版\_打死不改版v8.docx} 的文件。规范的学术审阅协作流程如下：
+\begin{itemize}
+  \item \textbf{善用修订与批注}：修改他人稿件前按下 \textbf{\texttt{Ctrl + Shift + E}} 开启“修订”模式，每一处增删都会留痕备查；需要解释修改理由处选中文字按 \textbf{\texttt{Ctrl + Alt + M}} 新建批注。阅读长稿嫌红线杂乱时，可在“审阅”选项卡将显示模式临时切为“简单标记”或“无标记”预览定稿版面（注意正式对外投稿前务必点击“接受 $\to$ 接受所有修订并停止修订”彻底清除历史修订隐私信息）。
+  \item \textbf{自动比较未开修订的两个版本}：若合作者忘记开修订直接改了正文，点击“审阅 $\to$ \textbf{比较}”，分别选入原稿和修改稿，Word 会自动生成一份精确到每个标点符号差异的修订对比稿。
+\end{itemize}
+
+在正式提交论文或导出终稿 PDF 前，请按顺序执行下面这套\textbf{定稿五步标准动作}：
+\begin{enumerate}
+  \item \textbf{全局刷新域代码}：按 \texttt{Ctrl + A} 全选正文，按 \texttt{F9} 选择“更新整个目录”刷新全部题注、交叉引用与目录页码（若使用了 AxMath 或 MathType 右编号，同步点击一次对应插件的“更新编号”）。
+  \item \textbf{全局排查断链报错}：按 \texttt{Ctrl + F} 全文搜索关键词\textbf{“错误！”}（如 \texttt{错误！未找到引用源。}），清理因删除原图表而残留的失效交叉引用。
+  \item \textbf{页面缩放全览巡检}：将视图缩放到 $50\%$ 多页并排浏览，快速扫视是否存在孤立在页底的标题、被不当劈开的短表格或异常空白页。
+  \item \textbf{开启标题书签导出高清 PDF}：使用 Word 原生的\textbf{“文件 $\to$ 另存为 / 导出 $\to$ PDF”}，点击\textbf{“选项”}勾选\textbf{“创建书签时使用：标题”}，优化保持\textbf{“标准（联机发布和打印）”}，确保矢量图、超链接与左侧章节书签树完整保留。
+  \item \textbf{独立阅读器复核}：在 PDF 阅读器中点测目录跳转、将矢量插图放大至 $400\%$ 抽检清晰度、核对首尾各节页眉页码无误后再行交付。
+\end{enumerate}
+
+\renewcommand{\topfraction}{0.70}
+\renewcommand{\bottomfraction}{0.30}
+\renewcommand{\textfraction}{0.20}
+\renewcommand{\floatpagefraction}{0.50}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{3}
